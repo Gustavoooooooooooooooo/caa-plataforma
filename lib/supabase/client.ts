@@ -1,0 +1,18 @@
+/**
+ * Cliente Supabase usado somente dentro do navegador.
+ * A chave publicável pode aparecer no front-end; a proteção real é feita pelas políticas RLS.
+ */
+
+import { createBrowserClient } from "@supabase/ssr";
+
+export function createClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!url || !key) {
+    throw new Error("Supabase ainda não foi configurado neste ambiente.");
+  }
+
+  return createBrowserClient(url, key);
+}
+

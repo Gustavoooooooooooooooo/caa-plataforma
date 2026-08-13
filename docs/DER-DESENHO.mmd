@@ -1,0 +1,111 @@
+%%
+%% DER visual atualizado do CAA.
+%% Abra este arquivo em um editor compatível com Mermaid para exportar PNG ou SVG.
+%%
+erDiagram
+    AUTH_USERS ||--|| PROFILES : "possui"
+    PROFILES ||--o{ DEPENDENTS : "é responsável por"
+    PROFILES ||--o{ CATEGORIES : "personaliza"
+    CATEGORIES ||--o{ PECS_CARDS : "organiza"
+    PROFILES ||--o{ LEARNING_TRAILS : "cria"
+    LEARNING_TRAILS ||--o{ TRAIL_CARDS : "contém em ordem"
+    PECS_CARDS ||--o{ TRAIL_CARDS : "aparece em"
+    DEPENDENTS ||--o{ SENTENCES : "comunica"
+    SENTENCES ||--o{ SENTENCE_ITEMS : "é formada por"
+    PECS_CARDS ||--o{ SENTENCE_ITEMS : "compõe"
+    DEPENDENTS ||--o{ COMMUNICATION_EVENTS : "gera histórico"
+    SENTENCES ||--o{ COMMUNICATION_EVENTS : "pode originar"
+    DEPENDENTS ||--o{ TRAIL_PROGRESS : "progride"
+    LEARNING_TRAILS ||--o{ TRAIL_PROGRESS : "é praticada"
+    PROFILES ||--o{ CAREGIVER_NOTES : "registra"
+    DEPENDENTS ||--o{ CAREGIVER_NOTES : "contextualiza"
+    DEPENDENTS ||--o{ AI_CONVERSATIONS : "estuda em"
+    AI_CONVERSATIONS ||--o{ AI_MESSAGES : "possui"
+
+    PROFILES {
+        uuid id PK,FK
+        text full_name
+        text role
+        timestamptz created_at
+    }
+    DEPENDENTS {
+        bigint id PK
+        uuid guardian_id FK
+        text display_name
+        smallint birth_year
+    }
+    CATEGORIES {
+        bigint id PK
+        uuid owner_id FK
+        text name
+        text slug
+        text color
+    }
+    PECS_CARDS {
+        bigint id PK
+        bigint category_id FK
+        uuid owner_id FK
+        text label
+        text image_url
+        text speech_text
+    }
+    LEARNING_TRAILS {
+        bigint id PK
+        uuid guardian_id FK
+        text title
+        text description
+    }
+    TRAIL_CARDS {
+        bigint trail_id PK,FK
+        bigint card_id PK,FK
+        smallint position
+    }
+    SENTENCES {
+        bigint id PK
+        bigint dependent_id FK
+        uuid guardian_id FK
+        text phrase_text
+        timestamptz completed_at
+    }
+    SENTENCE_ITEMS {
+        bigint sentence_id PK,FK
+        bigint card_id FK
+        smallint position PK
+    }
+    COMMUNICATION_EVENTS {
+        bigint id PK
+        bigint dependent_id FK
+        uuid guardian_id FK
+        bigint sentence_id FK
+        text event_type
+        timestamptz occurred_at
+    }
+    TRAIL_PROGRESS {
+        bigint id PK
+        bigint dependent_id FK
+        bigint trail_id FK
+        uuid guardian_id FK
+        text status
+        smallint current_step
+    }
+    AI_CONVERSATIONS {
+        bigint id PK
+        bigint dependent_id FK
+        uuid guardian_id FK
+        text title
+        text status
+    }
+    AI_MESSAGES {
+        bigint id PK
+        bigint conversation_id FK
+        text role
+        text content
+        timestamptz created_at
+    }
+    CAREGIVER_NOTES {
+        bigint id PK
+        uuid guardian_id FK
+        bigint dependent_id FK
+        text content
+        timestamptz observed_at
+    }

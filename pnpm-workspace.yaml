@@ -1,0 +1,5 @@
+# Esta dependência compila o resolvedor nativo usado pelo ESLint.
+# Ela é transitiva do pacote oficial eslint-config-next.
+allowBuilds:
+  # O pacote já fornece o binário pré-compilado para Windows; não executamos scripts extras.
+  unrs-resolver: false

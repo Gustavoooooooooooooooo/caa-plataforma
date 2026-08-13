@@ -1,0 +1,29 @@
+# Dependências são instaladas a partir do package.json e do pnpm-lock.yaml.
+node_modules/
+_pnpm-node_modules-incomplete/
+.pnpm-store/
+
+# O Next.js recria estas pastas automaticamente durante o desenvolvimento.
+.next/
+out/
+
+# Segredos locais nunca devem ser enviados ao GitHub.
+.env
+.env.local
+.env.*.local
+
+# Arquivos temporários usados apenas na leitura e validação do material do Drive.
+tmp/
+research-drive/
+
+# Metadados locais das ferramentas de hospedagem.
+.vercel/
+
+# Arquivos criados pelo sistema operacional ou pelo editor.
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+
+# Transcrições literais de profissionais ficam somente no computador.
+docs/CODEX/05-Transcricoes-Profissionais/*-transcricao.md

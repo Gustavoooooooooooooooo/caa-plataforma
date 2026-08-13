@@ -1,0 +1,5 @@
+--
+-- Os dados iniciais de categorias, cartões e trilhas já fazem parte da migration.
+-- Este arquivo existe para que `supabase db reset` tenha um ponto de seed válido
+-- e fica reservado para futuros dados demonstrativos que não alterem o schema.
+--
